@@ -1,0 +1,72 @@
+{{{header}}}
+<title>{{route_name}} | {{name}} {{surname}}</title>
+</head>
+<body>
+{{{nav}}}
+
+<div class="container">
+    <header>
+        <h1>{{name}} {{surname}}</h1>
+        <p>Computer Engineer</p>
+    </header>
+
+    <section>
+        <h2>About Me</h2>
+        <p>{{about_me}}</p>
+    </section>
+
+    <section>
+        <h2>Experience</h2>
+        {{#experiences}}
+        <div class="job">
+            <span class="date">{{date}}</span>
+            <div class="job-title">{{position}} - {{company}}</div>
+            <p>{{detay}}</p>
+        </div>
+        {{/experiences}}
+    </section>
+
+    <section>
+        <h2>Education</h2>
+        <ul>
+            {{#educations}}
+            <li>
+                <strong>{{school_name}}</strong> - {{department}}
+                <span style="float:right;">{{date}}</span>
+            </li>
+            {{/educations}}
+        </ul>
+    </section>
+
+    <section>
+        <h2>Skills</h2>
+        <ul class="skills">
+            {{#skills}}
+            <li class="{{skill_level}}">
+                <strong>{{skill_level}}</strong> - {{skill_name}}
+            </li>
+            {{/skills}}
+        </ul>
+    </section>
+
+
+    {{{footer}}}
+</div>
+
+<script>
+    // Same logic as the contact page
+    var container = document.getElementById("nav-toggle-container");
+    var menu = document.getElementById("nav-toggle");
+
+    // Show on mouse over, hide on mouse out
+    container.addEventListener("mouseover", function() {
+        menu.style.display = "block";
+    });
+
+    container.addEventListener("mouseout", function() {
+        menu.style.display = "none";
+    });
+</script>
+
+</body>
+</html>

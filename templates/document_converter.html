@@ -1,0 +1,313 @@
+{{{header}}}
+<!-- SEO Meta Tags -->
+    <meta name="description" content="Free online document converter tool. Convert between PDF, DOCX, XLSX, PPTX, TXT, RTF formats instantly. No registration required, secure processing, automatic file deletion.">
+    <meta name="keywords" content="document converter, PDF converter, DOCX to PDF, PDF to Word, Excel converter, PowerPoint converter, free document tool, online document conversion, file converter, office document converter">
+    <meta name="author" content="{{name}} {{surname}}">
+    <meta name="robots" content="index, follow">
+    <title>{{route_name}} | {{name}} {{surname}}</title>
+</head>
+<body>
+{{{nav}}}
+
+<div class="main-layout">
+    <div class="container">
+        <header>
+            <h1>Free Document Converter</h1>
+            <p>Convert your files between PDF, DOCX, XLSX, PPTX, and more instantly. No registration required, secure, and completely free!</p>
+        </header>
+
+        <section class="upload-section">
+            <h2>Convert Your Documents Now</h2>
+            <form action="/document_converter/upload/" method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="document" class="form-label">Select Document File:</label>
+                    <input type="file" name="document" id="document" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.rtf,.odt,.ods,.odp,.csv,.html" required class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="target_format" class="form-label">Choose Output Format:</label>
+                    <select name="target_format" id="target_format" class="form-select">
+                        <optgroup label="PDF Documents">
+                            <option value="pdf">PDF - Portable Document Format</option>
+                        </optgroup>
+                        <optgroup label="Word Processing">
+                            <option value="docx">DOCX - Microsoft Word Document</option>
+                            <option value="doc">DOC - Microsoft Word 97-2003</option>
+                            <option value="odt">ODT - OpenDocument Text</option>
+                            <option value="rtf">RTF - Rich Text Format</option>
+                            <option value="txt">TXT - Plain Text</option>
+                        </optgroup>
+                        <optgroup label="Spreadsheets">
+                            <option value="xlsx">XLSX - Microsoft Excel</option>
+                            <option value="xls">XLS - Microsoft Excel 97-2003</option>
+                            <option value="ods">ODS - OpenDocument Spreadsheet</option>
+                            <option value="csv">CSV - Comma Separated Values</option>
+                        </optgroup>
+                        <optgroup label="Presentations">
+                            <option value="pptx">PPTX - Microsoft PowerPoint</option>
+                            <option value="ppt">PPT - Microsoft PowerPoint 97-2003</option>
+                            <option value="odp">ODP - OpenDocument Presentation</option>
+                        </optgroup>
+                        <optgroup label="Web Formats">
+                            <option value="html">HTML - Web Page Format</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-upload">
+                    Start Conversion
+                </button>
+            </form>
+        </section>
+
+        <!-- Horizontal Ad -->
+        <div class="ad-horizontal">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-8834418381944115"
+                 data-ad-slot="3807706731"
+                 data-ad-format="horizontal"
+                 data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <section class="document-list">
+            <h2>Your Converted Documents</h2>
+            <table>
+                <thead>
+                <tr>
+                    <th>Document Name</th>
+                    <th style="width: 200px;">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {{#uploaded_documents}}
+                <tr>
+                    <td>{{.}}</td>
+                    <td class="actions">
+                        <a href="/download/document/{{.}}" class="btn-action btn-download">Download</a>
+                        <a href="/document_converter/delete/{{.}}" class="btn-action btn-delete">Delete</a>
+                    </td>
+                </tr>
+                {{/uploaded_documents}}
+                {{^uploaded_documents}}
+                <tr>
+                    <td colspan="2" style="text-align: center; color: #95a5a6; padding: 30px;">
+                        No documents uploaded yet. Upload your first document above!
+                    </td>
+                </tr>
+                {{/uploaded_documents}}
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-section">
+            <h2>Comprehensive Document Conversion Guide</h2>
+            <p>Welcome to our free online document converter, a powerful tool designed to help you transform your documents between various formats with ease. Whether you're a student, professional, business owner, or casual user, our converter provides professional-grade conversion without any cost or registration.</p>
+
+            <h3>Supported Document Formats</h3>
+            <p>Our converter supports professional document standards for every need:</p>
+            <ul>
+                <li><strong>PDF (Portable Document Format):</strong> The universal standard for sharing documents. It preserves formatting across all devices and is ideal for final reports, resumes, and official forms.</li>
+                <li><strong>DOCX/DOC (Microsoft Word):</strong> The industry standard for word processing. Best for editable text documents, letters, and academic papers.</li>
+                <li><strong>XLSX/XLS (Microsoft Excel):</strong> Used for spreadsheets, data analysis, and financial reports. Supports complex formulas and data organization.</li>
+                <li><strong>PPTX/PPT (Microsoft PowerPoint):</strong> The go-to format for digital presentations, slideshows, and educational materials.</li>
+                <li><strong>TXT/RTF:</strong> Simple, lightweight formats for plain text or basic formatted text without the overhead of heavy software.</li>
+                <li><strong>ODT/ODS/ODP:</strong> OpenDocument formats, free alternatives to Microsoft Office documents, compatible with various office suites.</li>
+                <li><strong>HTML:</strong> Web page format for documents that need to be displayed in browsers.</li>
+                <li><strong>CSV:</strong> Simple format for tabular data, easily readable by spreadsheet programs.</li>
+            </ul>
+
+            <h3>How to Use Our Converter</h3>
+            <ol>
+                <li><strong>Select Your Document:</strong> Click the upload button and choose any document file from your device (PDF, DOCX, XLSX, PPTX, TXT, RTF, ODT, etc.).</li>
+                <li><strong>Choose Output Format:</strong> Select your desired format from the dropdown menu. Each format has specific advantages explained in our comparison table below.</li>
+                <li><strong>Convert & Download:</strong> Click "Start Conversion" and wait a few seconds. Your converted document will be ready for download automatically.</li>
+                <li><strong>Manage Files:</strong> All converted documents appear in the table above where you can download or delete them as needed.</li>
+            </ol>
+
+            <h3>Privacy & Security Guarantee</h3>
+            <p>We take your privacy seriously. All document conversions happen on our secure servers, and your original files are never stored permanently. Every uploaded document is automatically deleted within 24 hours of conversion. We don't share, sell, or analyze your documents - they're processed solely for conversion purposes. No registration or personal information is required to use our service.</p>
+        </section>
+
+        <section class="technical-details">
+            <h2>Technical Specifications & Best Practices</h2>
+
+            <h3>Understanding Document Formats</h3>
+            <p>Different document formats serve different purposes in professional and personal use:</p>
+            <ul>
+                <li><strong>Editable Formats (DOCX, XLSX, PPTX):</strong> Designed for content creation and editing. These formats preserve editing capabilities and formatting options.</li>
+                <li><strong>Read-Only Formats (PDF):</strong> Optimized for viewing and printing across different platforms while preserving exact formatting.</li>
+                <li><strong>Universal Formats (TXT, CSV):</strong> Simple formats that can be opened by virtually any text editor or spreadsheet program.</li>
+                <li><strong>Open Standards (ODT, ODS, ODP):</strong> Free, open formats supported by multiple office suites including LibreOffice and OpenOffice.</li>
+            </ul>
+
+            <h3>Document Format Comparison Table</h3>
+            <table class="comparison-table">
+                <thead>
+                <tr>
+                    <th>Format</th>
+                    <th>Best For</th>
+                    <th>Editable</th>
+                    <th>Multi-platform</th>
+                    <th>File Size</th>
+                    <th>Security</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><strong>PDF</strong></td>
+                    <td>Official Documents, eBooks, Forms</td>
+                    <td>Limited</td>
+                    <td>Excellent</td>
+                    <td>Small-Medium</td>
+                    <td>High (Password Protect)</td>
+                </tr>
+                <tr>
+                    <td><strong>DOCX</strong></td>
+                    <td>Writing, Editing, Reports</td>
+                    <td>Yes</td>
+                    <td>Excellent</td>
+                    <td>Small</td>
+                    <td>Medium</td>
+                </tr>
+                <tr>
+                    <td><strong>XLSX</strong></td>
+                    <td>Data Analysis, Budgets, Lists</td>
+                    <td>Yes</td>
+                    <td>Excellent</td>
+                    <td>Small-Medium</td>
+                    <td>Medium</td>
+                </tr>
+                <tr>
+                    <td><strong>PPTX</strong></td>
+                    <td>Presentations, Slideshows</td>
+                    <td>Yes</td>
+                    <td>Excellent</td>
+                    <td>Medium</td>
+                    <td>Medium</td>
+                </tr>
+                <tr>
+                    <td><strong>TXT</strong></td>
+                    <td>Notes, Code, Simple Text</td>
+                    <td>Yes</td>
+                    <td>Universal</td>
+                    <td>Very Small</td>
+                    <td>Low</td>
+                </tr>
+                <tr>
+                    <td><strong>RTF</strong></td>
+                    <td>Formatted Text Documents</td>
+                    <td>Yes</td>
+                    <td>Excellent</td>
+                    <td>Small</td>
+                    <td>Low</td>
+                </tr>
+                <tr>
+                    <td><strong>ODT</strong></td>
+                    <td>Open Source Documents</td>
+                    <td>Yes</td>
+                    <td>Good</td>
+                    <td>Small</td>
+                    <td>Medium</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h3>Common Use Cases & Recommendations</h3>
+            <div class="use-cases-box">
+                <h4>For Students & Academics:</h4>
+                <p>Convert lecture notes from PDF to DOCX for editing. Transform research papers between different formats for submission. Convert group project documents to ensure compatibility across different office suites.</p>
+
+                <h4>For Business Professionals:</h4>
+                <p>Convert financial reports from XLSX to PDF for secure sharing. Transform business proposals between DOCX and PDF formats. Convert presentation materials between PPTX and PDF for different viewing needs.</p>
+
+                <h4>For Web Developers & Designers:</h4>
+                <p>Convert documentation between HTML and PDF formats. Transform style guides and design specifications between different document formats. Convert CSV data files to XLSX for better visualization and analysis.</p>
+
+                <h4>For Government & Legal Use:</h4>
+                <p>Convert legal documents to PDF for official submission. Transform government forms between editable and read-only formats. Convert archival documents to universal formats for long-term preservation.</p>
+            </div>
+
+            <h3>Frequently Asked Questions</h3>
+            <div class="faq-section">
+                <div class="faq-item">
+                    <div class="faq-question">Q: Is this document converter completely free?</div>
+                    <div class="faq-answer">A: Yes, absolutely free! No hidden charges, no subscriptions, and no registration required. We believe in providing valuable tools without barriers.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Q: Are my uploaded documents safe and private?</div>
+                    <div class="faq-answer">A: Your privacy is our priority. All documents are automatically deleted from our servers within 24 hours. We don't store, share, or analyze your files - they're processed solely for conversion.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Q: What is the maximum file size I can convert?</div>
+                    <div class="faq-answer">A: Currently, we support files up to 100MB for optimal performance. This covers most document needs. Larger files may take longer to process.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Q: Will my formatting be preserved during conversion?</div>
+                    <div class="faq-answer">A: Our advanced conversion engine preserves fonts, layouts, tables, and formatting to the maximum extent possible. Complex documents with custom fonts or advanced formatting may require minor adjustments after conversion.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Q: Can I convert multiple documents at once?</div>
+                    <div class="faq-answer">A: Currently, our converter processes one document at a time to ensure quality and security. For batch conversion, you can convert documents sequentially.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Q: Do you support password-protected documents?</div>
+                    <div class="faq-answer">A: For security reasons, we cannot process password-protected documents. Please remove password protection before uploading your documents for conversion.</div>
+                </div>
+            </div>
+        </section>
+        {{{footer}}}
+    </div>
+</div>
+
+<script>
+    // Navigation dropdown functionality
+    var container = document.getElementById("nav-toggle-container");
+    var menu = document.getElementById("nav-toggle");
+
+    if (container && menu) {
+        container.addEventListener("mouseover", function() {
+            menu.style.display = "block";
+        });
+
+        container.addEventListener("mouseout", function(e) {
+            // Check if mouse is moving to menu
+            if (!menu.contains(e.relatedTarget)) {
+                menu.style.display = "none";
+            }
+        });
+
+        menu.addEventListener("mouseout", function(e) {
+            // Check if mouse is moving back to container
+            if (!container.contains(e.relatedTarget)) {
+                menu.style.display = "none";
+            }
+        });
+    }
+
+    // Initialize AdSense ads
+    window.addEventListener('load', function() {
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    });
+
+    // File input styling
+    const fileInput = document.getElementById('document');
+    if (fileInput) {
+        fileInput.addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                const fileName = this.files[0].name;
+                // You could display the file name somewhere
+                console.log('Selected file:', fileName);
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
